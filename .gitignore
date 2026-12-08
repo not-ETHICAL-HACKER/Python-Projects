@@ -57,3 +57,5 @@ main/math/random_walk_mean_sigma.csv
 *.csv
 *.pkl
 *.pyc
+main/games/dodge_game/fahh/fahh.py
+main/games/dodge_game/fahh/practical_set10/batch2
