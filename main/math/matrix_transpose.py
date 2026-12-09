@@ -15,6 +15,7 @@ def transpose(M):
         for b in range(m):
             temp.append(M[b][a])
         N.append(temp)
-    print(M,N)
+    print(f"Original Matrix: \n{"\n".join(str(row) for row in M)}")
+    print(f"Transposed Matrix: \n{"\n".join(str(row) for row in N)}")
     return N
-transpose(B)
+transpose(transpose(A))
