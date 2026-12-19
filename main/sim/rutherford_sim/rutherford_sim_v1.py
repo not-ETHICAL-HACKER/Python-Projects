@@ -1,7 +1,10 @@
 import turtle,math,random
+
 turtle.tracer(0)
 turtle.bgcolor("black")
+
 class Atom(turtle.Turtle):
+
     def __init__(self,x,y,interaction_radius) -> None:
         super().__init__()
         self.color("red")
@@ -17,11 +20,14 @@ class Atom(turtle.Turtle):
         self.interaction_radius = interaction_radius
         self.abs_radius = interaction_radius * 0.1
         self.shapesize(self.abs_radius/20,self.abs_radius/20)
+
 x_lim = 200
 y_lim = 200
 out_bounds_sqr = x_lim**2 + y_lim**2
 size =  2**-3
+
 class Particle(turtle.Turtle):
+
     def __init__(self,y,q,c):
         super().__init__()
         self.color(c)
@@ -77,6 +83,7 @@ class Particle(turtle.Turtle):
             if self.is_in:
                 self.is_in = False
                 return
+
 N = 50
 density = 5 #! out of 100
 step = 1/density
@@ -84,17 +91,20 @@ particles = []
 atoms = []
 spacing = 5 * step
 start_y = (N - 1) * spacing / 2
+
 for i in range(N):
     P = Particle(start_y - i * spacing, 1, "blue")
     P.shape("circle")
     P.showturtle()
     particles.append(P)
+
 interaction_radius = 150
 Central = Atom(0,0,interaction_radius)
 atoms.append(Central)
-import time
+# import time
 c = 0
 angles = []
+
 while True:
     if len(angles) >= 2_500:
         break
@@ -108,33 +118,4 @@ while True:
             angles.append(abs(int(deg)))
             turtle.title(f"Angles : {len(angles)}")
     turtle.update()
-import matplotlib.pyplot as plt
-
-# Create histogram manually
-bins = [0] * 180
-
-for angle in angles:
-    angle = min(max(int(angle), 0), 179)
-    bins[angle] += 1
-
-bin_centers = list(range(180))
-
-plt.figure(figsize=(10, 6))
-
-plt.bar(
-    bin_centers,
-    bins,
-    width=1,
-    color="blue",
-    edgecolor="black",
-    alpha=0.6,
-    label="Simulation"
-)
-
-plt.xlabel("Scattering Angle θ (degrees)")
-plt.ylabel("Number of Particles")
-plt.title("Rutherford Scattering Simulation")
-plt.grid(True, linestyle="--", alpha=0.5)
-plt.legend()
-plt.show()
 turtle.done()

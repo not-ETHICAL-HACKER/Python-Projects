@@ -52,7 +52,7 @@ vy_arr = [random.uniform(-1e-3,1e-3) for _ in range(N)]
 
 angles = []
 teleported = [False] * N
-while running and len(angles) < 2500:
+while running and len(angles) < 5000:
     pygame.display.set_caption(f"Particle Life | angles: {len(angles)}")
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -139,6 +139,9 @@ while running and len(angles) < 2500:
     pygame.display.update()
     clock.tick(60)
 pygame.quit()
+import pickle as pkl
+with open(r"main\sim\rutherford_sim\angles.pkl","wb") as f:
+    pkl.dump(angles,f)
 import matplotlib.pyplot as pyplt
 pyplt.hist(angles,bins=180)
 pyplt.show()
