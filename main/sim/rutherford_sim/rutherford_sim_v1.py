@@ -1,7 +1,9 @@
 import turtle,math,random
+import pickle as pkl
 
 turtle.tracer(0)
 turtle.bgcolor("black")
+turtle.colormode(255)
 
 class Atom(turtle.Turtle):
 
@@ -84,16 +86,16 @@ class Particle(turtle.Turtle):
                 self.is_in = False
                 return
 
-N = 50
-density = 5 #! out of 100
-step = 1/density
+N = 75
 particles = []
 atoms = []
+density = 5 #! out of 100
+step = 1/density
 spacing = 5 * step
 start_y = (N - 1) * spacing / 2
 
 for i in range(N):
-    P = Particle(start_y - i * spacing, 1, "blue")
+    P = Particle(start_y - i * spacing, 1, (0,255,255))
     P.shape("circle")
     P.showturtle()
     particles.append(P)
@@ -101,14 +103,12 @@ for i in range(N):
 interaction_radius = 150
 Central = Atom(0,0,interaction_radius)
 atoms.append(Central)
-# import time
 c = 0
 angles = []
 
 while True:
     if len(angles) >= 2_500:
         break
-    # time.sleep(.1)
     for A in atoms:
         for p in particles:
             p.move(A)
@@ -118,4 +118,8 @@ while True:
             angles.append(abs(int(deg)))
             turtle.title(f"Angles : {len(angles)}")
     turtle.update()
+
+with open(r"main\sim\rutherford_sim\turtle_angles.pkl","wb") as f:
+    pkl.dump(angles,f)
+
 turtle.done()
